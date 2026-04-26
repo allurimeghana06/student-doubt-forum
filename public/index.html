@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Doubt Forum</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Student Doubt Forum</h1>
+
+    <!-- Filter Section -->
+    <div class="card">
+      <h2>Filter Questions</h2>
+      <select id="filterSubject" onchange="loadQuestions()">
+        <option value="All">All</option>
+      </select>
+    </div>
+
+    <!-- Add Custom Subject -->
+    <div class="card">
+      <h2>Manage Subjects</h2>
+      <div class="subject-input-row">
+        <input type="text" id="newSubjectInput" placeholder="Add a new subject..." maxlength="50" />
+        <button class="btn-add" onclick="addSubject()">+ Add</button>
+      </div>
+      <p id="subjectError" class="error-msg"></p>
+      <div id="customSubjectsList"></div>
+    </div>
+
+    <!-- Ask Question Section -->
+    <div class="card">
+      <h2>Ask Question</h2>
+      <select id="subject">
+        <option value="">Select Subject</option>
+      </select>
+      <textarea id="questionText" placeholder="Question" rows="3"></textarea>
+      <button class="btn-post" onclick="postQuestion()">Post</button>
+      <p id="formError" class="error-msg"></p>
+    </div>
+
+    <!-- Questions List -->
+    <div id="questionsList"></div>
+  </div>
+
+  <!-- Answer Modal -->
+  <div id="answerModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h3 id="modalQuestion"></h3>
+      <div id="modalAnswers"></div>
+      <div class="answer-form">
+        <textarea id="answerText" placeholder="Write your answer..." rows="3"></textarea>
+        <button class="btn-post" onclick="submitAnswer()">Submit Answer</button>
+        <p id="answerError" class="error-msg"></p>
+      </div>
+    </div>
+  </div>
+  <div id="modalOverlay" class="modal-overlay hidden" onclick="closeModal()"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
